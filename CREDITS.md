@@ -14,7 +14,7 @@ NOCTIS — концептуальный проект для портфолио. 
 
 | Файл в `assets/img/` | Где используется | Автор | Страница фото |
 |---|---|---|---|
-| `hero-setup-*.webp` | Главный экран | Ron Lach | https://www.pexels.com/photo/a-gaming-computer-set-up-7858743/ |
+| `hero-setup-*.webp`, `og-cover.jpg` | Главный экран, превью ссылки | Ron Lach | https://www.pexels.com/photo/a-gaming-computer-set-up-7858743/ |
 | `hall-arena-*.webp` | Галерея · «Pro-арена» | Yan Krukau | https://www.pexels.com/photo/gaming-chairs-and-computers-9072216/ |
 | `hall-row-*.webp` | Галерея · «Общий зал» | RDNE Stock project | https://www.pexels.com/photo/turned-on-gaming-computers-7915212/ |
 | `desk-night-*.webp` | Галерея · «Ночное место» | Atahan Demir | https://www.pexels.com/photo/modern-gaming-setup-with-rgb-lights-in-dark-room-30469967/ |
