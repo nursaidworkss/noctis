@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <link rel="preload" as="image" href="assets/img/hero-setup-1200.webp" imagesrcset="assets/img/hero-setup-1200.webp 1200w, assets/img/hero-setup-2400.webp 2400w" imagesizes="(max-width: 760px) 100vw, 64vw">
+  <title>NOCTIS — компьютерный клуб нового поколения</title>
+  <meta name="description" content="NOCTIS — премиальный компьютерный клуб: RTX 4090, мониторы 360 Гц, VIP-буткемпы и PS5-зона. Бронирование онлайн 24/7.">
+  <meta name="theme-color" content="#07060b">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Прелоадер -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__logo">NOCTIS</div>
+    <div class="preloader__bar"><span></span></div>
+  </div>
+
+  <!-- Курсор-подсветка -->
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Шапка -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#top" class="logo" aria-label="NOCTIS — на главную">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#d946ef"/></linearGradient></defs>
+          <path d="M16 2 29 9.5v13L16 30 3 22.5v-13Z" fill="none" stroke="url(#lg)" stroke-width="2"/>
+          <path d="M11 21V11l10 10V11" fill="none" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>NOCTIS</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <a href="#zones" class="nav__link">Компьютеры</a>
+        <a href="#prices" class="nav__link">Тарифы</a>
+        <a href="#gallery" class="nav__link">Галерея</a>
+        <a href="#audience" class="nav__link">Для кого</a>
+        <a href="#contacts" class="nav__link">Контакты</a>
+        <button class="btn btn--primary nav__cta" data-open-booking>Забронировать</button>
+      </nav>
+
+      <div class="header__actions">
+        <span class="header__phone" title="Демо: у концепт-клуба нет телефона">+000 00 000-00-00</span>
+        <button class="btn btn--primary btn--sm header__book" data-open-booking>Бронь</button>
+        <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===== HERO ===== -->
+    <!-- Главный визуал — фото с Pexels (бесплатная лицензия), см. CREDITS.md.
+         Затемнение и сдвиг цвета сделаны в CSS, исходный файл не меняется. -->
+    <section class="hero" id="hero">
+      <figure class="hero__visual">
+        <img class="hero__img"
+             src="assets/img/hero-setup-1200.webp"
+             srcset="assets/img/hero-setup-1200.webp 1200w, assets/img/hero-setup-2400.webp 2400w"
+             sizes="(max-width: 760px) 100vw, 64vw"
+             width="2400" height="1600"
+             alt="Игровое место в тёмной комнате: монитор, системный блок со стеклянной стенкой и кресло в фиолетовой подсветке"
+             fetchpriority="high" decoding="async">
+        <!-- «Сигнальные» подписи к железу, как на странице продукта -->
+        <figcaption class="hero__callouts" aria-hidden="true">
+          <span class="callout callout--pc"><i></i>RTX 4090 · 24 GB</span>
+          <span class="callout callout--screen"><i></i>Мышь · 8000 Гц</span>
+        </figcaption>
+      </figure>
+
+      <div class="container hero__content">
+        <div class="hero__badge reveal">
+          <span class="pulse-dot"></span> Открыто 24/7 · 64 игровых места
+        </div>
+        <h1 class="hero__title reveal">
+          Играй<br>на&nbsp;<span class="hero__accent">максимум</span>
+        </h1>
+        <p class="hero__text reveal">
+          Компьютерный клуб с RTX&nbsp;4090, мониторами 360&nbsp;Гц и приватными буткемпами.
+          Тишина, темнота и только свет экрана.
+        </p>
+        <div class="hero__buttons reveal">
+          <button class="btn btn--primary btn--lg" data-open-booking>
+            Забронировать место
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <a href="#prices" class="btn btn--ghost btn--lg">Смотреть тарифы</a>
+        </div>
+
+        <ul class="hero__stats reveal">
+          <li><b data-count="64">0</b><span>игровых ПК</span></li>
+          <li><b data-count="360" data-suffix=" Гц">0</b><span>мониторы</span></li>
+          <li><b data-count="10" data-suffix=" Гбит">0</b><span>интернет</span></li>
+          <li><b>24/7</b><span>без выходных</span></li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- Бегущая строка -->
+    <div class="marquee" id="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>CS2</span><i>✦</i><span>DOTA 2</span><i>✦</i><span>VALORANT</span><i>✦</i><span>APEX LEGENDS</span><i>✦</i><span>FORTNITE</span><i>✦</i><span>PUBG</span><i>✦</i><span>LEAGUE OF LEGENDS</span><i>✦</i><span>EA FC</span><i>✦</i>
+        <span>CS2</span><i>✦</i><span>DOTA 2</span><i>✦</i><span>VALORANT</span><i>✦</i><span>APEX LEGENDS</span><i>✦</i><span>FORTNITE</span><i>✦</i><span>PUBG</span><i>✦</i><span>LEAGUE OF LEGENDS</span><i>✦</i><span>EA FC</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ===== ПРЕИМУЩЕСТВА ===== -->
+    <section class="section features">
+      <div class="container">
+        <div class="features__grid">
+          <article class="feature reveal">
+            <div class="feature__icon"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+            <h3>Без задержек</h3>
+            <p>Оптика 10 Гбит/с и пинг от 2 мс до ближайших игровых серверов.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature__icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+            <h3>Топовое железо</h3>
+            <p>Обновляем конфигурации каждый год — только актуальные видеокарты.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature__icon"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 3"/></svg></div>
+            <h3>Открыто 24/7</h3>
+            <p>Играй когда удобно. Ночной пакет — до 9 часов по одной цене.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature__icon"><svg viewBox="0 0 24 24"><path d="M5 11h14v9H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+            <h3>Чистота и комфорт</h3>
+            <p>Кресла DXRacer, санобработка периферии после каждого гостя.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ЗОНЫ / КОМПЬЮТЕРЫ ===== -->
+    <section class="section zones" id="zones">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">01 — Игровые зоны</span>
+          <h2 class="section__title">Железо, которое <em>не подводит</em></h2>
+          <p class="section__lead">Три уровня конфигураций — от уверенного киберспортивного FPS до 4K-ультра в любой новинке.</p>
+        </div>
+
+        <div class="zones__grid">
+          <!-- Standard -->
+          <article class="zone tilt reveal">
+            <div class="zone__glow"></div>
+            <div class="zone__top">
+              <span class="zone__tag">Standard</span>
+              <span class="zone__seats">32 места</span>
+            </div>
+            <h3 class="zone__name">Общий зал</h3>
+            <p class="zone__desc">Идеально для CS2, Dota 2 и Valorant. Стабильные 300+ FPS.</p>
+            <ul class="specs">
+              <li><span>GPU</span><b>RTX 4070 Super</b></li>
+              <li><span>CPU</span><b>Ryzen 7 7800X3D</b></li>
+              <li><span>RAM</span><b>32 GB DDR5</b></li>
+              <li><span>Монитор</span><b>27" 240 Гц</b></li>
+              <li><span>Периферия</span><b>Logitech G Pro</b></li>
+            </ul>
+            <div class="zone__bottom">
+              <div class="zone__price">от <b>150 ₽</b>/час</div>
+              <button class="btn btn--ghost btn--sm" data-open-booking data-zone="standard">Выбрать</button>
+            </div>
+          </article>
+
+          <!-- Pro -->
+          <article class="zone zone--featured tilt reveal">
+            <div class="zone__glow"></div>
+            <span class="zone__ribbon">Выбор игроков</span>
+            <div class="zone__top">
+              <span class="zone__tag">Pro</span>
+              <span class="zone__seats">24 места</span>
+            </div>
+            <h3 class="zone__name">Pro-арена</h3>
+            <p class="zone__desc">Турнирные места с перегородками и звукоизоляцией. Для тех, кто играет на результат.</p>
+            <ul class="specs">
+              <li><span>GPU</span><b>RTX 4080 Super</b></li>
+              <li><span>CPU</span><b>Ryzen 7 9800X3D</b></li>
+              <li><span>RAM</span><b>32 GB DDR5 6000</b></li>
+              <li><span>Монитор</span><b>27" 360 Гц OLED</b></li>
+              <li><span>Периферия</span><b>Razer / HyperX</b></li>
+            </ul>
+            <div class="zone__bottom">
+              <div class="zone__price">от <b>220 ₽</b>/час</div>
+              <button class="btn btn--primary btn--sm" data-open-booking data-zone="pro">Выбрать</button>
+            </div>
+          </article>
+
+          <!-- VIP -->
+          <article class="zone tilt reveal">
+            <div class="zone__glow"></div>
+            <div class="zone__top">
+              <span class="zone__tag zone__tag--gold">VIP Bootcamp</span>
+              <span class="zone__seats">2 комнаты × 4</span>
+            </div>
+            <h3 class="zone__name">Буткемп</h3>
+            <p class="zone__desc">Отдельная комната на команду: диван, TV 75", кондиционер и своя колонка.</p>
+            <ul class="specs">
+              <li><span>GPU</span><b>RTX 4090 24 GB</b></li>
+              <li><span>CPU</span><b>Intel Core i9-14900K</b></li>
+              <li><span>RAM</span><b>64 GB DDR5</b></li>
+              <li><span>Монитор</span><b>27" 360 Гц + 4K</b></li>
+              <li><span>Кресло</span><b>Secretlab Titan</b></li>
+            </ul>
+            <div class="zone__bottom">
+              <div class="zone__price">от <b>350 ₽</b>/час</div>
+              <button class="btn btn--ghost btn--sm" data-open-booking data-zone="vip">Выбрать</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="console reveal">
+          <div class="console__text">
+            <span class="eyebrow">Console lounge</span>
+            <h3>PlayStation 5 зона</h3>
+            <p>Мягкие диваны, телевизоры 65" 4K и библиотека из 40+ игр: EA FC, Mortal Kombat, Tekken 8, GTA V.</p>
+          </div>
+          <div class="console__price">
+            <span>от</span><b>400 ₽</b><span>час / до 4 игроков</span>
+            <button class="btn btn--primary btn--sm" data-open-booking data-zone="ps5">Забронировать</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ТАРИФЫ ===== -->
+    <section class="section prices" id="prices">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">02 — Тарифы</span>
+          <h2 class="section__title">Прозрачные <em>цены</em></h2>
+          <p class="section__lead">Цена зависит от зоны и времени. Ночью — дешевле.</p>
+        </div>
+
+        <div class="switch reveal" role="tablist" aria-label="Время суток">
+          <button class="switch__btn is-active" role="tab" aria-selected="true" data-period="day">День <span>08–22</span></button>
+          <button class="switch__btn" role="tab" aria-selected="false" data-period="night">Ночь <span>22–08</span></button>
+          <span class="switch__pill"></span>
+        </div>
+
+        <div class="prices__grid">
+          <article class="price reveal">
+            <h3 class="price__name">1 час</h3>
+            <p class="price__desc">Быстро зайти и сыграть пару катки</p>
+            <div class="price__value"><b data-day="150" data-night="120">150</b> ₽</div>
+            <ul class="price__list">
+              <li>Зона Standard</li>
+              <li>Pro — <span data-day="220" data-night="180">220</span> ₽</li>
+              <li>VIP — <span data-day="350" data-night="290">350</span> ₽</li>
+            </ul>
+            <button class="btn btn--ghost btn--block" data-open-booking data-package="1 час">Выбрать</button>
+          </article>
+
+          <article class="price reveal">
+            <h3 class="price__name">Пакет 3 часа</h3>
+            <p class="price__desc">Оптимально для вечера с друзьями</p>
+            <div class="price__value"><b data-day="390" data-night="320">390</b> ₽</div>
+            <ul class="price__list">
+              <li>Экономия до 15%</li>
+              <li>Pro — <span data-day="590" data-night="480">590</span> ₽</li>
+              <li>VIP — <span data-day="950" data-night="790">950</span> ₽</li>
+            </ul>
+            <button class="btn btn--ghost btn--block" data-open-booking data-package="3 часа">Выбрать</button>
+          </article>
+
+          <article class="price price--hot reveal">
+            <span class="price__badge">Выгодно</span>
+            <h3 class="price__name">Пакет 5 часов</h3>
+            <p class="price__desc">Для марафона и рейтинговых игр</p>
+            <div class="price__value"><b data-day="590" data-night="490">590</b> ₽</div>
+            <ul class="price__list">
+              <li>Экономия до 25%</li>
+              <li>Pro — <span data-day="890" data-night="740">890</span> ₽</li>
+              <li>Энергетик в подарок</li>
+            </ul>
+            <button class="btn btn--primary btn--block" data-open-booking data-package="5 часов">Выбрать</button>
+          </article>
+
+          <article class="price reveal">
+            <h3 class="price__name">Ночь</h3>
+            <p class="price__desc">С 22:00 до 07:00 — 9 часов игры. Цена фиксированная</p>
+            <div class="price__value"><b>690</b> ₽</div>
+            <ul class="price__list">
+              <li>Standard, всю ночь</li>
+              <li>Pro — 990 ₽</li>
+              <li>VIP — 1590 ₽</li>
+            </ul>
+            <button class="btn btn--ghost btn--block" data-open-booking data-package="Ночь">Выбрать</button>
+          </article>
+        </div>
+
+        <p class="prices__note reveal">Студентам −10% по будням с 10:00 до 16:00. Именинникам — 2 часа в подарок.</p>
+      </div>
+    </section>
+
+    <!-- ===== ГАЛЕРЕЯ ===== -->
+    <section class="section gallery" id="gallery">
+      <div class="container">
+        <div class="gallery__head">
+          <div class="section__head section__head--left reveal">
+            <span class="eyebrow">03 — Галерея</span>
+            <h2 class="section__title">Атмосфера <em>клуба</em></h2>
+            <p class="gallery__note">Иллюстративные фото с Pexels — настроение концепта, а не снимки реального клуба.</p>
+          </div>
+
+          <div class="filters reveal" role="group" aria-label="Фильтр галереи">
+            <button class="filter is-active" data-filter="all" aria-pressed="true">Все</button>
+            <button class="filter" data-filter="hall" aria-pressed="false">Залы</button>
+            <button class="filter" data-filter="hardware" aria-pressed="false">Железо</button>
+            <button class="filter" data-filter="console" aria-pressed="false">Консоли</button>
+            <button class="filter" data-filter="events" aria-pressed="false">Турниры</button>
+          </div>
+        </div>
+
+        <div class="gallery__grid" id="galleryGrid"><!-- заполняется из js/main.js --></div>
+        <p class="gallery__credit">
+          Фото: Ron Lach, Yan Krukau, RDNE Stock project, Atahan Demir, Nathan b Caldeira, Matheus Bertelli, Sogi, Furkan Salihoğlu, Alena Darmel —
+          <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">лицензия Pexels</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== ДЛЯ КОГО (вместо выдуманных отзывов: у концепт-клуба нет реальных гостей) ===== -->
+    <section class="section reviews" id="audience">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">04 — Для кого</span>
+          <h2 class="section__title">Выбери свой <em>сценарий</em></h2>
+          <p class="section__lead">Три типичных визита — и зона, которая подойдёт под каждый.</p>
+        </div>
+        <div class="reviews__grid">
+          <article class="review reveal">
+            <span class="review__tag">Соло · рейтинг</span>
+            <h3 class="review__title">Поднять ранг</h3>
+            <p>Pro-арена: монитор 360 Гц OLED, перегородки и тишина вокруг. Пакет на 5 часов — на серию рейтинговых игр.</p>
+            <button class="btn btn--ghost btn--sm" data-open-booking data-zone="pro" data-package="5 часов">Pro на 5 часов</button>
+          </article>
+          <article class="review reveal">
+            <span class="review__tag">Команда · 4 игрока</span>
+            <h3 class="review__title">Буткемп перед турниром</h3>
+            <p>Отдельная VIP-комната на четверых: своя колонка, TV для разбора демок и никаких посторонних.</p>
+            <button class="btn btn--ghost btn--sm" data-open-booking data-zone="vip">Комната VIP</button>
+          </article>
+          <article class="review reveal">
+            <span class="review__tag">Друзья · вечер</span>
+            <h3 class="review__title">Пятничный файтинг</h3>
+            <p>PS5-лаунж с диваном и TV 65" 4K. Одна консоль — до четырёх игроков, удобно делить на всех.</p>
+            <button class="btn btn--ghost btn--sm" data-open-booking data-zone="ps5" data-package="3 часа">PS5 на 3 часа</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section faq">
+      <div class="container faq__inner">
+        <div class="section__head section__head--left reveal">
+          <span class="eyebrow">05 — Вопросы</span>
+          <h2 class="section__title">Частые <em>вопросы</em></h2>
+          <p class="section__lead">Не нашли ответ? Задайте вопрос администратору при бронировании.</p>
+        </div>
+        <div class="faq__list">
+          <details class="faq__item reveal" open>
+            <summary>Нужно ли бронировать заранее?</summary>
+            <p>В будни днём места почти всегда есть. Вечером и на выходных лучше бронировать — бронь держим 15 минут.</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>Можно ли прийти со своей периферией?</summary>
+            <p>Конечно. Приносите мышь, клавиатуру или наушники — администратор поможет подключить и настроить.</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>С какого возраста можно играть?</summary>
+            <p>Днём — с 14 лет, ночные пакеты — только 18+. Для гостей младше 14 лет — в сопровождении взрослого.</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>Есть ли еда и напитки?</summary>
+            <p>Да, у нас бар: кофе, энергетики, снеки, пицца и горячие сэндвичи. Доставка прямо к месту.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="cta">
+      <div class="container">
+        <div class="cta__box reveal">
+          <div class="cta__glow" aria-hidden="true"></div>
+          <h2>Первый час — <em>в подарок</em></h2>
+          <p>Для новых гостей при бронировании от 2 часов через сайт.</p>
+          <button class="btn btn--primary btn--lg" data-open-booking>Забронировать сейчас</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== КОНТАКТЫ ===== -->
+    <section class="section contacts" id="contacts">
+      <div class="container contacts__inner">
+        <div class="contacts__info reveal">
+          <span class="eyebrow">06 — Контакты</span>
+          <h2 class="section__title">Ждём <em>в клубе</em></h2>
+          <ul class="contacts__list">
+            <li>
+              <div class="contacts__icon"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+              <div><small>Адрес</small><b>Город, улица, дом — адрес реального клуба</b></div>
+            </li>
+            <li>
+              <div class="contacts__icon"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div>
+              <div><small>Телефон</small><b>+000 00 000-00-00</b></div>
+            </li>
+            <li>
+              <div class="contacts__icon"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 3"/></svg></div>
+              <div><small>Режим работы</small><b>Круглосуточно, без выходных</b></div>
+            </li>
+            <li>
+              <div class="contacts__icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+              <div><small>Почта</small><b>hello@example.com</b></div>
+            </li>
+          </ul>
+          <!-- Соцсети — демо: ссылок нет, поэтому это не <a href="#">, а неактивные элементы -->
+          <div class="socials" aria-label="Соцсети (появятся у реального клуба)">
+            <span class="social is-disabled" title="Telegram — демо, ссылки нет" aria-label="Telegram, демо"><svg viewBox="0 0 24 24"><path d="m21 4-18 7 6 2 2 6 3-4 5 4z"/><path d="m9 13 12-9"/></svg></span>
+            <span class="social is-disabled" title="ВКонтакте — демо, ссылки нет" aria-label="ВКонтакте, демо"><svg viewBox="0 0 24 24"><path d="M3 7h3.5c.5 3 2 5 3.5 5.5V7h3v3.5c1.5-.2 3-2 3.5-3.5H20c-.5 2.5-2.5 4.5-4 5.3 1.5.7 3.5 2.6 4.3 4.7h-3.6c-.7-1.6-2-2.9-3.7-3.1V17h-1C7 17 3.5 13 3 7Z"/></svg></span>
+            <span class="social is-disabled" title="YouTube — демо, ссылки нет" aria-label="YouTube, демо"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></span>
+            <span class="social is-disabled" title="Twitch — демо, ссылки нет" aria-label="Twitch, демо"><svg viewBox="0 0 24 24"><path d="M4 3h16v11l-4 4h-4l-3 3v-3H4z"/><path d="M11 8v4M15 8v4"/></svg></span>
+          </div>
+          <p class="demo-note">Контакты и соцсети — заглушки: NOCTIS — концептуальный проект, а не реальный клуб.</p>
+          <button class="btn btn--primary btn--lg" data-open-booking>Забронировать место</button>
+        </div>
+
+        <!-- Карта — стилизованная схема вымышленного района.
+             У реального клуба здесь можно вставить бесплатный iframe OpenStreetMap с настоящими координатами. -->
+        <div class="contacts__map reveal">
+          <svg class="fake-map" viewBox="0 0 600 420" role="img" aria-label="Схематичная карта вымышленного района с меткой клуба NOCTIS">
+            <rect width="600" height="420" fill="#0b0914"/>
+            <path d="M-20 300 C 120 250, 200 360, 340 320 S 560 240, 640 280" fill="none" stroke="#1b1530" stroke-width="38"/>
+            <g stroke="#1d1830" stroke-width="10" fill="none">
+              <path d="M0 80H600M0 190H600M0 380H600M90 0V420M230 0V420M400 0V420M520 0V420"/>
+            </g>
+            <g stroke="#151124" stroke-width="4" fill="none">
+              <path d="M0 135H600M0 245H600M160 0V420M315 0V420M460 0V420"/>
+            </g>
+            <path d="M90 190H400V80" fill="none" stroke="#8b5cf6" stroke-width="3" stroke-dasharray="8 8" opacity=".8"/>
+            <circle cx="90" cy="190" r="7" fill="#22d3ee"/>
+            <text x="102" y="214" fill="#908aa8" font-family="Manrope, sans-serif" font-size="13">метро · 2 мин</text>
+            <circle cx="400" cy="80" r="34" fill="#8b5cf6" opacity=".18"/>
+            <circle cx="400" cy="80" r="16" fill="#8b5cf6" opacity=".35"/>
+            <circle cx="400" cy="80" r="8" fill="#c4b5fd"/>
+            <text x="420" y="64" fill="#f4f1ff" font-family="Unbounded, sans-serif" font-weight="700" font-size="16">NOCTIS</text>
+          </svg>
+          <span class="fake-map__label">Схема-концепт · не реальная локация</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#top" class="logo logo--sm"><span>NOCTIS</span></a>
+      <p>© <span id="year">2026</span> NOCTIS — концептуальный проект для портфолио. Клуб вымышленный, все данные демонстрационные.</p>
+      <a href="#top" class="footer__up">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <!-- ===== МОДАЛКА БРОНИРОВАНИЯ ===== -->
+  <div class="modal" id="booking" role="dialog" aria-modal="true" aria-labelledby="bookingTitle" hidden>
+    <div class="modal__overlay" data-close-booking></div>
+    <div class="modal__dialog">
+      <button class="modal__close" data-close-booking aria-label="Закрыть">×</button>
+
+      <form class="booking" id="bookingForm" novalidate>
+        <h2 id="bookingTitle" class="booking__title">Бронирование</h2>
+        <p class="booking__sub">Выберите зону и время — стоимость посчитается сразу.</p>
+        <p class="booking__demo" role="note">
+          <b>Демо-форма.</b> Заявка никуда не отправляется: данные сохраняются только в вашем браузере.
+        </p>
+
+        <fieldset class="booking__zones">
+          <legend>Зона</legend>
+          <label class="chip"><input type="radio" name="zone" value="standard" checked><span>Standard</span></label>
+          <label class="chip"><input type="radio" name="zone" value="pro"><span>Pro</span></label>
+          <label class="chip"><input type="radio" name="zone" value="vip"><span>VIP</span></label>
+          <label class="chip"><input type="radio" name="zone" value="ps5"><span>PS5</span></label>
+        </fieldset>
+
+        <div class="booking__row">
+          <label class="field">
+            <span>Имя</span>
+            <input type="text" name="name" placeholder="Как к вам обращаться" autocomplete="name" required minlength="2">
+            <em class="field__error"></em>
+          </label>
+          <label class="field">
+            <span>Телефон</span>
+            <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" autocomplete="tel" required>
+            <em class="field__error"></em>
+          </label>
+        </div>
+
+        <div class="booking__row booking__row--3">
+          <label class="field">
+            <span>Дата</span>
+            <input type="date" name="date" required>
+            <em class="field__error"></em>
+          </label>
+          <label class="field">
+            <span>Время</span>
+            <input type="time" name="time" required step="900">
+            <em class="field__error"></em>
+          </label>
+          <label class="field">
+            <span>Часов</span>
+            <select name="hours">
+              <option value="1">1</option>
+              <option value="2" selected>2</option>
+              <option value="3">3</option>
+              <option value="5">5</option>
+              <option value="9">Ночь (9)</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span id="seatsLabel">Количество мест <small>(до 8)</small></span>
+          <div class="stepper">
+            <button type="button" data-step="-1" aria-label="Меньше">−</button>
+            <input type="number" name="seats" value="1" min="1" max="8" readonly>
+            <button type="button" data-step="1" aria-label="Больше">+</button>
+          </div>
+        </label>
+
+        <div class="booking__total">
+          <span>Примерная стоимость</span>
+          <b id="bookingTotal">300 ₽</b>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" name="agree" required>
+          <span>Согласен с правилами клуба и обработкой персональных данных</span>
+        </label>
+        <em class="field__error" data-for="agree"></em>
+
+        <!-- disabled, пока main.js не включит форму: без JS браузер отправил бы имя и телефон в адресную строку -->
+        <button type="submit" class="btn btn--primary btn--block btn--lg" disabled>Отправить заявку</button>
+        <noscript><p class="booking__sub">Демо-форма работает только с включённым JavaScript.</p></noscript>
+      </form>
+
+      <div class="booking__success" id="bookingSuccess" hidden>
+        <div class="success__icon"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="m15 27 7 7 15-15"/></svg></div>
+        <h2>Демо-бронь создана</h2>
+        <p id="successText">Заявка сохранена в вашем браузере.</p>
+        <p class="booking__demo">Это демонстрация: в реальном клубе здесь заявка ушла бы администратору.</p>
+        <button class="btn btn--ghost" data-close-booking>Понятно</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Лайтбокс -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox__close" aria-label="Закрыть">×</button>
+    <button class="lightbox__nav lightbox__nav--prev" aria-label="Предыдущее фото">‹</button>
+    <figure class="lightbox__figure">
+      <img id="lightboxImg" alt="">
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__nav--next" aria-label="Следующее фото">›</button>
+  </div>
+
+  <!-- Нижняя панель брони (только телефоны и планшеты). Показывается скриптом после главного экрана. -->
+  <div class="book-bar" id="bookBar" aria-hidden="true">
+    <div class="book-bar__info">
+      <small id="bookBarPeriod">Сейчас · день</small>
+      <b>от <span id="bookBarPrice">150</span> ₽<em>/час</em></b>
+    </div>
+    <button class="btn btn--primary btn--sm book-bar__btn" data-open-booking tabindex="-1">Забронировать</button>
+  </div>
+
+  <!-- Тост -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
